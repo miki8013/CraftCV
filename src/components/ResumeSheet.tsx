@@ -6,7 +6,7 @@ import type {
   DocumentCategory,
   ResumeDocument,
   ResumeSectionKey,
-} from '../types/flowcv';
+} from '../types/craftcv';
 
 interface ResumeSheetProps {
   resume: ResumeDocument;

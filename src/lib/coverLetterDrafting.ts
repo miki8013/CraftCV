@@ -1,4 +1,4 @@
-import type { CoverLetterDocument, ResumeDocument } from '../types/flowcv';
+import type { CoverLetterDocument, ResumeDocument } from '../types/craftcv';
 
 const STARTER_SAMPLE_MARKERS = [
   'elena vance',

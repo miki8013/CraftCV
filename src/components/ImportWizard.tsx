@@ -31,7 +31,7 @@ import {
   getTemplatesForField,
   type CareerFieldId,
 } from '../lib/templateRecommendations';
-import type { ResumeDocument, ResumeSectionKey, TemplateCategory } from '../types/flowcv';
+import type { ResumeDocument, ResumeSectionKey, TemplateCategory } from '../types/craftcv';
 import { ResumeSheet } from './ResumeSheet';
 import { ScaledSheetFrame } from './ScaledSheetFrame';
 

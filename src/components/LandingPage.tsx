@@ -16,7 +16,7 @@ import {
   RESUME_TEMPLATES,
   createDefaultResume,
 } from '../data/templates';
-import type { AppView, TemplateCategory } from '../types/flowcv';
+import type { AppView, TemplateCategory } from '../types/craftcv';
 import craftcvIcon from '../assets/images/craftcv_app_icon_1797575481611.jpg';
 import { ResumeSheet } from './ResumeSheet';
 import { ScaledSheetFrame } from './ScaledSheetFrame';

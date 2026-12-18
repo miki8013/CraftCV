@@ -12,7 +12,7 @@ import type {
   ProjectItem,
   ResumeDocument,
   ResumeSectionKey,
-} from '../types/flowcv';
+} from '../types/craftcv';
 import { createDefaultResume } from '../data/templates';
 import { createUniqueId } from './documentSanitizers';
 
@@ -238,7 +238,7 @@ function tryParseJsonResume(raw: string, base: ResumeDocument): ResumeDocument |
     const data = JSON.parse(trimmed) as Record<string, unknown>;
     if (!data || typeof data !== 'object') return null;
 
-    // Support both FlowCV native JSON and standard JSON Resume format
+    // Support both CraftCV native JSON and standard JSON Resume format
     const basics = (data.basics as Record<string, unknown> | undefined) || {};
     const personalSrc = (data.personal as Record<string, unknown> | undefined) || {};
 

@@ -1,4 +1,4 @@
-# FlowCV Security Specification
+# CraftCV Security Specification
 
 ## 1. Data Invariants
 1. Every document in `resumes`, `coverLetters`, and `jobApplications` MUST carry `ownerId == request.auth.uid` on creation, and `ownerId` is immutable on update.

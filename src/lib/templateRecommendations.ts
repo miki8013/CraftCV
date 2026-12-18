@@ -1,5 +1,5 @@
 import { RESUME_TEMPLATES } from '../data/templates';
-import type { ResumeDocument, TemplateDefinition } from '../types/flowcv';
+import type { ResumeDocument, TemplateDefinition } from '../types/craftcv';
 
 export type CareerFieldId =
   | 'computer-science'

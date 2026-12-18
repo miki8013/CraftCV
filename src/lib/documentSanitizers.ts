@@ -10,7 +10,7 @@ import type {
   ProjectItem,
   ResumeDocument,
   ResumeSectionKey,
-} from '../types/flowcv';
+} from '../types/craftcv';
 
 let idSequence = 0;
 

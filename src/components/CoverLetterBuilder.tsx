@@ -8,7 +8,7 @@ import {
 } from '../lib/coverLetterDrafting';
 import { resolveSyncedCoverLetter } from '../lib/documentSanitizers';
 import { downloadCoverLetterPdf } from '../lib/pdfExport';
-import type { CoverLetterDocument, ResumeDocument } from '../types/flowcv';
+import type { CoverLetterDocument, ResumeDocument } from '../types/craftcv';
 import { CoverLetterSheet } from './CoverLetterSheet';
 import { ScaledSheetFrame } from './ScaledSheetFrame';
 

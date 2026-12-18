@@ -3,7 +3,7 @@ import type {
   ResumeDocument,
   TemplateCategory,
   TemplateDefinition,
-} from '../types/flowcv';
+} from '../types/craftcv';
 
 export const HERO_WORKSPACE_IMAGE = '/src/assets/images/hero_resume_workspace_1797352480459.jpg';
 export const AVATAR_MAYA = '/src/assets/images/profile_avatar_maya_1797352479788.jpg';

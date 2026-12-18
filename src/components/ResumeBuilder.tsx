@@ -45,7 +45,7 @@ import type {
   ResumeDocument,
   ResumeSectionKey,
   TemplateCategory,
-} from '../types/flowcv';
+} from '../types/craftcv';
 import { ResumeSheet } from './ResumeSheet';
 import { ScaledSheetFrame } from './ScaledSheetFrame';
 

@@ -17,7 +17,7 @@ import type {
   AppView,
   CoverLetterDocument,
   ResumeDocument,
-} from './types/flowcv';
+} from './types/craftcv';
 import { CoverLetterBuilder } from './components/CoverLetterBuilder';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ImportWizard } from './components/ImportWizard';
@@ -28,8 +28,8 @@ import { TopNav } from './components/TopNav';
 import { WorkspaceDashboard } from './components/WorkspaceDashboard';
 
 const STORAGE_KEYS = {
-  resumes: 'flowcv_resumes_v1',
-  letters: 'flowcv_cover_letters_v1',
+  resumes: 'craftcv_resumes_v1',
+  letters: 'craftcv_cover_letters_v1',
 };
 
 function readRawLocal(key: string): unknown {

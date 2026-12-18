@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://flowcv-miki8013s-projects.vercel.app/sitemap.xml
+Sitemap: https://craftcv-miki8013s-projects.vercel.app/sitemap.xml

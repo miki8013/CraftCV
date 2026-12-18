@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import craftcvIcon from '../assets/images/craftcv_app_icon_1797575481611.jpg';
-import type { AppView } from '../types/flowcv';
+import type { AppView } from '../types/craftcv';
 
 interface TopNavProps {
   currentView: AppView;

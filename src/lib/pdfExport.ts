@@ -5,7 +5,7 @@ import type {
   DocumentCategory,
   ResumeDocument,
   ResumeSectionKey,
-} from '../types/flowcv';
+} from '../types/craftcv';
 
 type Rgb = [number, number, number];
 

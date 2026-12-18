@@ -1,7 +1,7 @@
 import React from 'react';
 import { Globe, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { RESUME_TEMPLATES } from '../data/templates';
-import type { CoverLetterDocument } from '../types/flowcv';
+import type { CoverLetterDocument } from '../types/craftcv';
 
 interface CoverLetterSheetProps {
   letter: CoverLetterDocument;

@@ -13,7 +13,7 @@ import {
 import type {
   CoverLetterDocument,
   ResumeDocument,
-} from '../types/flowcv';
+} from '../types/craftcv';
 import { ResumeSheet } from './ResumeSheet';
 import { ScaledSheetFrame } from './ScaledSheetFrame';
 

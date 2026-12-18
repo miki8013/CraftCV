@@ -6,7 +6,7 @@ import {
   getTemplatesForField,
   type CareerFieldId,
 } from '../lib/templateRecommendations';
-import type { TemplateCategory, TemplateLayout } from '../types/flowcv';
+import type { TemplateCategory, TemplateLayout } from '../types/craftcv';
 import { ResumeSheet } from './ResumeSheet';
 import { ScaledSheetFrame } from './ScaledSheetFrame';
 
