@@ -13,7 +13,6 @@ import {
   AVATAR_DANIEL,
   AVATAR_MAYA,
   AVATAR_SOPHIA,
-  HERO_WORKSPACE_IMAGE,
   RESUME_TEMPLATES,
   createDefaultResume,
 } from '../data/templates';
@@ -31,7 +30,7 @@ interface LandingPageProps {
 const FAQS = [
   {
     q: 'Is CraftCV really free?',
-    a: 'Yes. Your resumes and matching cover letters are free forever, with full access to every template, font, color palette, and unlimited watermark-free PDF downloads. No credit card is required.',
+    a: 'Yes. Your resumes and matching cover letters are free to use, with full access to every template, font, color palette, and unlimited watermark-free PDF downloads. No credit card is required.',
   },
   {
     q: 'Are there any watermarks or download paywalls?',
@@ -114,12 +113,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={onOpenImport}
                 className="inline-flex justify-center cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 whitespace-nowrap shrink-0"
               >
-                <Upload className="h-4 w-4 text-slate-500" />
+                <Upload className="h-4 w-4 text-slate-600" />
                 <span>Import Existing Resume</span>
               </button>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
               <span>No sign-up required</span>
               <button
                 type="button"
@@ -130,24 +129,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </button>
             </div>
 
-            {/* Editorial Workspace Photo Strip */}
-            <div className="mt-8 sm:mt-10 overflow-hidden rounded-2xl border border-slate-200/90 bg-white">
-              <div className="grid grid-cols-12 items-center">
-                <div className="col-span-5 h-28 sm:h-32 overflow-hidden bg-slate-100">
-                  <img
-                    src={HERO_WORKSPACE_IMAGE}
-                    alt="Printed minimalist resume on sunlit oak desk"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="col-span-7 p-4 sm:p-5">
-                  <p className="text-xs leading-relaxed text-slate-600">
-                    Build your resume and cover letter, then export a PDF in A4 or US Letter.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Live Interactive Template Switcher Preview */}
@@ -191,20 +172,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
 
         {/* 2. QUANTIFIED PROOF STRIP */}
+        {downloadCount !== null && (
         <div className="mt-10 sm:mt-14 grid grid-cols-2 gap-6 border-y border-slate-200 py-6 sm:py-7 md:grid-cols-2">
           <div>
             <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">$0</div>
-            <p className="mt-1 text-xs text-slate-600">Unlimited templates &amp; PDF exports</p>
+            <p className="mt-1 text-xs text-slate-700">Unlimited templates &amp; PDF exports</p>
           </div>
           {downloadCount !== null && (
             <div>
               <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">
                 {downloadCount.toLocaleString('en-US')}
               </div>
-              <p className="mt-1 text-xs text-slate-600">PDFs downloaded so far</p>
+              <p className="mt-1 text-xs text-slate-700">PDFs downloaded so far</p>
             </div>
           )}
         </div>
+        )}
       </section>
 
       {/* 3. TEMPLATE GALLERY SHOWCASE */}
@@ -288,7 +271,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <div className="mt-4">
                       <div className="flex items-baseline justify-between gap-2">
                         <h3 className="text-base font-bold text-slate-950">{tpl.name}</h3>
-                        <span className="text-xs text-slate-500 capitalize">{tpl.category}</span>
+                        <span className="text-xs text-slate-600 capitalize">{tpl.category}</span>
                       </div>
                       <p className="mt-1 text-xs leading-relaxed text-slate-600">
                         {tpl.description}
@@ -297,7 +280,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
 
                   <div className="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs">
-                    <span className="text-slate-500 truncate">{tpl.recommendedFor}</span>
+                    <span className="text-slate-600 truncate">{tpl.recommendedFor}</span>
                     <button
                       type="button"
                       onClick={() => onStartBuilding(tpl.id)}
@@ -524,7 +507,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 >
                   <span className="text-base font-bold text-slate-950">{item.q}</span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-slate-500 transition-transform ${
+                    className={`h-5 w-5 shrink-0 text-slate-600 transition-transform ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -546,7 +529,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               Ready to craft a resume hiring managers actually enjoy reading?
             </h2>
             <p className="mt-2 text-sm text-slate-300">
-              Start in under 30 seconds. Download unlimited watermark-free PDFs anytime.
+              Download your resume or cover letter as a PDF anytime.
             </p>
           </div>
           <button
@@ -573,12 +556,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               />
               <span>CraftCV</span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">
+            <p className="mt-3 text-xs leading-relaxed text-slate-600">
               Privacy-first online resume builder and matching cover letter studio.
             </p>
-            <div className="mt-4 flex items-center gap-1.5 text-xs text-slate-500">
+            <div className="mt-4 flex items-center gap-1.5 text-xs text-slate-600">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              <span>GDPR Compliant, no tracking cookies</span>
+              <span>Your data stays in your browser</span>
             </div>
           </div>
 
