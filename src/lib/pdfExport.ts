@@ -471,7 +471,7 @@ export async function downloadResumePdf(resume: ResumeDocument): Promise<void> {
           const role = sanitizePdfText(exp.role || '').trim();
           const company = sanitizePdfText(exp.company || '').trim();
           const dateRange = sanitizePdfText(
-            [exp.startDate?.trim(), exp.endDate?.trim()].filter(Boolean).join(' – ')
+            [exp.startDate?.trim(), exp.endDate?.trim()].filter(Boolean).join(' - ')
           ).trim();
 
           doc.setFont(pdfFont, 'normal');
@@ -559,7 +559,7 @@ export async function downloadResumePdf(resume: ResumeDocument): Promise<void> {
           }
           const deg = sanitizePdfText(edu.degree || '').trim();
           const dateRange = sanitizePdfText(
-            [edu.startDate?.trim(), edu.endDate?.trim()].filter(Boolean).join(' – ')
+            [edu.startDate?.trim(), edu.endDate?.trim()].filter(Boolean).join(' - ')
           ).trim();
 
           if (!compactSidebar && dateRange && !dryRun) {

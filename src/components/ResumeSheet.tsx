@@ -324,7 +324,7 @@ export const ResumeSheet: React.FC<ResumeSheetProps> = ({
         const expItems = resume.experience.map((exp) => {
           const role = exp.role?.trim() || '';
           const company = exp.company?.trim() || '';
-          const dates = [exp.startDate?.trim(), exp.endDate?.trim()].filter(Boolean).join(' – ');
+          const dates = [exp.startDate?.trim(), exp.endDate?.trim()].filter(Boolean).join(' - ');
           const loc = exp.location?.trim() || '';
           return { exp, role, company, dates, loc };
         });
@@ -410,7 +410,7 @@ export const ResumeSheet: React.FC<ResumeSheetProps> = ({
         const eduItems = resume.education.map((edu) => {
           const degree = edu.degree?.trim() || '';
           const schoolLine = [edu.school?.trim(), edu.location?.trim()].filter(Boolean).join(', ');
-          const dates = [edu.startDate?.trim(), edu.endDate?.trim()].filter(Boolean).join(' – ');
+          const dates = [edu.startDate?.trim(), edu.endDate?.trim()].filter(Boolean).join(' - ');
           const details = edu.details?.trim() || '';
           return { edu, degree, schoolLine, dates, details };
         });

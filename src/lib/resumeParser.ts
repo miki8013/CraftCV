@@ -174,7 +174,7 @@ const KNOWN_SKILLS_TAXONOMY = [
 ];
 
 const DATE_RANGE_REGEX =
-  /((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{4}|\d{1,2}\/\d{4}|\d{4})\s*(?:-|–|—|to)\s*((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{4}|\d{1,2}\/\d{4}|\d{4}|present|current|now|ongoing)/i;
+  /((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{4}|\d{1,2}\/\d{4}|\d{4})\s*(?:-|\u2013|\u2014|to)\s*((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{4}|\d{1,2}\/\d{4}|\d{4}|present|current|now|ongoing)/i;
 
 const SINGLE_YEAR_REGEX = /\b(19\d{2}|20\d{2})\b/;
 
@@ -184,7 +184,7 @@ const DEGREE_KEYWORD_REGEX =
 function cleanHeadingCandidate(line: string): string {
   return line
     .replace(/^[\d.\-#*•]+\s*/, '')
-    .replace(/[:_\-–—|]+$/g, '')
+    .replace(/[:_\-\u2013\u2014|]+$/g, '')
     .trim();
 }
 
@@ -386,7 +386,7 @@ function parseExperienceLines(lines: string[]): ExperienceItem[] {
         if (dateMatch && !startDate) {
           startDate = dateMatch[1].trim();
           endDate = dateMatch[2].trim();
-          line = line.replace(DATE_RANGE_REGEX, '').replace(/[|·,–—-]+$/g, '').trim();
+          line = line.replace(DATE_RANGE_REGEX, '').replace(/[|·,\u2013\u2014-]+$/g, '').trim();
         }
         if (!line) continue;
 
@@ -396,7 +396,7 @@ function parseExperienceLines(lines: string[]): ExperienceItem[] {
         }
 
         if (!role && !company) {
-          const splitMatch = line.split(/\s+(?:at|@|\||·|—|–|-)\s+/);
+          const splitMatch = line.split(/\s+(?:at|@|\||·|\u2014|\u2013|-)\s+/);
           if (splitMatch.length >= 2) {
             role = splitMatch[0].trim();
             company = splitMatch[1].trim();
@@ -461,18 +461,18 @@ function parseEducationLines(lines: string[]): EducationItem[] {
       if (dr && !startDate) {
         startDate = dr[1].trim();
         endDate = dr[2].trim();
-        line = line.replace(DATE_RANGE_REGEX, '').replace(/[|·,–—-]+$/g, '').trim();
+        line = line.replace(DATE_RANGE_REGEX, '').replace(/[|·,\u2013\u2014-]+$/g, '').trim();
       } else if (!endDate) {
         const yr = line.match(SINGLE_YEAR_REGEX);
         if (yr && line.length < 60) {
           endDate = yr[1];
-          line = line.replace(SINGLE_YEAR_REGEX, '').replace(/[|·,–—-]+$/g, '').trim();
+          line = line.replace(SINGLE_YEAR_REGEX, '').replace(/[|·,\u2013\u2014-]+$/g, '').trim();
         }
       }
       if (!line) continue;
 
       if (!degree && DEGREE_KEYWORD_REGEX.test(line)) {
-        const parts = line.split(/\s*[|·—–-]\s*/);
+        const parts = line.split(/\s*[|·\u2014\u2013-]\s*/);
         degree = parts[0].trim();
         if (parts[1] && !school) school = parts[1].trim();
       } else if (!school && line.length < 85) {
@@ -602,7 +602,7 @@ function parseProjectsLines(lines: string[]): ProjectItem[] {
 
     // Otherwise start a new project entry
     flushCurrent();
-    const [namePart, ...rest] = cleanLine.split(/\s*[—–|·]\s*/);
+    const [namePart, ...rest] = cleanLine.split(/\s*[\u2014\u2013|·]\s*/);
     const titleCandidate = (namePart || cleanLine).trim();
     const roleOrSub = rest.join(' · ').trim();
     current = {
@@ -642,11 +642,11 @@ function splitLanguageVsSkillLines(lines: string[]): {
       .filter(Boolean);
 
     const hasAnyTech = parts.some((p) => {
-      const base = p.split(/[:(\-–]/)[0].trim();
+      const base = p.split(/[:(\-\u2013]/)[0].trim();
       return isTechToken(base) || isTechToken(p);
     });
     const hasAnyHumanLang = parts.some((p) => {
-      const base = p.split(/[:(\-–]/)[0].trim();
+      const base = p.split(/[:(\-\u2013]/)[0].trim();
       return isHumanLanguageName(base);
     });
 
@@ -657,7 +657,7 @@ function splitLanguageVsSkillLines(lines: string[]): {
       const humanParts: string[] = [];
       const techParts: string[] = [];
       for (const p of parts) {
-        const base = p.split(/[:(\-–]/)[0].trim();
+        const base = p.split(/[:(\-\u2013]/)[0].trim();
         if (isHumanLanguageName(base)) humanParts.push(p);
         else if (isTechToken(base) || isTechToken(p)) techParts.push(p);
       }
@@ -684,7 +684,7 @@ function parseLanguageLines(lines: string[]): LanguageItem[] {
     .map((s) => s.trim().replace(/^[•\-*]\s*/, ''))
     .filter(Boolean)
     .forEach((entry) => {
-      const paren = entry.match(/^([^(:-]+)\s*(?:\(([^)]+)\)|[:\-–]\s*(.+))$/);
+      const paren = entry.match(/^([^(:-]+)\s*(?:\(([^)]+)\)|[:\-\u2013]\s*(.+))$/);
       const name = (paren ? paren[1] : entry).trim();
       if (!isHumanLanguageName(name)) return;
       if (paren) {
@@ -712,8 +712,8 @@ function parseCertificationLines(lines: string[]): CertificationItem[] {
     .map((line) => {
       const yearMatch = line.match(SINGLE_YEAR_REGEX);
       const year = yearMatch ? yearMatch[1] : '';
-      const clean = line.replace(SINGLE_YEAR_REGEX, '').replace(/[()|,–—-]+$/g, '').trim();
-      const [name, issuer] = clean.split(/\s*[·|\-–—]\s*/);
+      const clean = line.replace(SINGLE_YEAR_REGEX, '').replace(/[()|,\u2013\u2014-]+$/g, '').trim();
+      const [name, issuer] = clean.split(/\s*[·|\-\u2013\u2014]\s*/);
       return {
         id: createUniqueId('cert_parsed'),
         name: (name || clean).trim(),
@@ -820,7 +820,7 @@ export function parseResumeTextDeterministically(
     if (!cleanLine) continue;
 
     if (!fullName && cleanLine.split(/\s+/).length <= 6 && !/[.!?]$/.test(cleanLine)) {
-      const splitTitle = cleanLine.split(/\s*[—–\-|·]\s*/);
+      const splitTitle = cleanLine.split(/\s*[\u2014\u2013\-|·]\s*/);
       fullName = splitTitle[0].trim();
       if (splitTitle[1] && !jobTitle) jobTitle = splitTitle[1].trim();
       continue;

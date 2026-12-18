@@ -50,7 +50,7 @@ test('generateSmartCoverLetterFromResume uses strictly real resume data with zer
   assert.equal(draft.body?.includes('NordicFlow'), false);
   assert.equal(draft.body?.includes('Craftline'), false);
   assert.equal(draft.body?.includes('Klarwerk'), false);
-  assert.equal(draft.body?.includes('—'), false);
+  assert.equal(draft.body?.includes('\u2014'), false);
 });
 
 test('syncCoverLetterToResumeSmart replaces untouched Maya/Craftline starter lines when linked to customized resume', () => {
