@@ -6,7 +6,6 @@ import {
   FileText,
   Layers,
   ShieldCheck,
-  Star,
   Upload,
 } from 'lucide-react';
 import {
@@ -132,17 +131,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   />
                 </div>
                 <div className="col-span-7 p-4 sm:p-5">
-                  <div className="flex items-center gap-1 text-amber-500">
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                    ))}
-                    <span className="ml-1.5 text-xs font-bold text-slate-900 font-mono-tabular">
-                      4.9 / 5
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    Trusted by 3.2M+ job seekers worldwide across tech, design, finance, and
-                    academia.
+                  <p className="text-xs leading-relaxed text-slate-600">
+                    Build your resume and cover letter, then export a PDF in A4 or US Letter.
                   </p>
                 </div>
               </div>
@@ -190,15 +180,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
 
         {/* 2. QUANTIFIED PROOF STRIP */}
-        <div className="mt-10 sm:mt-14 grid grid-cols-2 gap-6 border-y border-slate-200 py-6 sm:py-7 md:grid-cols-4">
-          <div>
-            <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">3.2M+</div>
-            <p className="mt-1 text-xs text-slate-600">Resumes exported in A4 &amp; US Letter</p>
-          </div>
-          <div>
-            <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">4.9 / 5</div>
-            <p className="mt-1 text-xs text-slate-600">Verified rating across 14,200+ reviews</p>
-          </div>
+        <div className="mt-10 sm:mt-14 grid grid-cols-2 gap-6 border-y border-slate-200 py-6 sm:py-7 md:grid-cols-2">
           <div>
             <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">$0</div>
             <p className="mt-1 text-xs text-slate-600">Unlimited templates &amp; PDF exports</p>
@@ -518,9 +500,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <p className="mt-2 text-base text-slate-600">
               Real outcomes from designers, engineers, and product leaders who switched to CraftCV.
             </p>
-          </div>
-          <div className="text-sm font-semibold text-slate-700 font-mono-tabular">
-            4.9 / 5 average from 14,200+ reviews
           </div>
         </div>
 
