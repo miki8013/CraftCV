@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and workspace subscription tier.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "plan": { "type": "string", "enum": ["free", "pro"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "plan", "createdAt", "updatedAt"]
+    },
+    "ResumeDocument": {
+      "title": "ResumeDocument",
+      "description": "User resume document with structured sections and layout settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "templateId": { "type": "string", "maxLength": 60 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "fontFamily": { "type": "string", "maxLength": 60 },
+        "paperSize": { "type": "string", "enum": ["a4", "letter"] },
+        "fontSize": { "type": "string", "enum": ["compact", "standard", "comfortable"] },
+        "headerLayout": { "type": "string", "enum": ["left", "centered", "split"] },
+        "showPhoto": { "type": "boolean" },
+        "personal": { "type": "object" },
+        "summary": { "type": "string", "maxLength": 3000 },
+        "experience": { "type": "array" },
+        "education": { "type": "array" },
+        "skills": { "type": "array" },
+        "projects": { "type": "array" },
+        "languages": { "type": "array" },
+        "certifications": { "type": "array" },
+        "sectionOrder": { "type": "array" },
+        "hiddenSections": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "title", "templateId", "accentColor", "fontFamily",
+        "paperSize", "fontSize", "headerLayout", "showPhoto", "personal",
+        "summary", "experience", "education", "skills", "projects",
+        "languages", "certifications", "sectionOrder", "hiddenSections",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "CoverLetterDocument": {
+      "title": "CoverLetterDocument",
+      "description": "Cover letter synced or customized to match a resume.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "linkedResumeId": { "type": "string", "maxLength": 128 },
+        "syncWithResume": { "type": "boolean" },
+        "templateId": { "type": "string", "maxLength": 60 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "fontFamily": { "type": "string", "maxLength": 60 },
+        "paperSize": { "type": "string", "enum": ["a4", "letter"] },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderTitle": { "type": "string", "maxLength": 120 },
+        "senderEmail": { "type": "string", "maxLength": 254 },
+        "senderPhone": { "type": "string", "maxLength": 60 },
+        "senderLocation": { "type": "string", "maxLength": 120 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "recipientTitle": { "type": "string", "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "companyAddress": { "type": "string", "maxLength": 200 },
+        "date": { "type": "string", "maxLength": 60 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "salutation": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 8000 },
+        "closing": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "title", "linkedResumeId", "syncWithResume",
+        "templateId", "accentColor", "fontFamily", "paperSize",
+        "senderName", "senderTitle", "senderEmail", "senderPhone", "senderLocation",
+        "recipientName", "recipientTitle", "companyName", "companyAddress",
+        "date", "subject", "salutation", "body", "closing",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Tracked job application entry on the user's Kanban board.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "company": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 140 },
+        "location": { "type": "string", "maxLength": 120 },
+        "salary": { "type": "string", "maxLength": 80 },
+        "url": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["saved", "applied", "interviewing", "offer", "rejected"] },
+        "appliedDate": { "type": "string", "maxLength": 40 },
+        "linkedResumeId": { "type": "string", "maxLength": 128 },
+        "linkedCoverLetterId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "company", "role", "location", "salary", "url",
+        "status", "appliedDate", "linkedResumeId", "linkedCoverLetterId",
+        "notes", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile and plan preference."
+    },
+    "/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/ResumeDocument" },
+      "description": "Saved user resumes owned by ownerId."
+    },
+    "/coverLetters/{coverLetterId}": {
+      "schema": { "$ref": "#/entities/CoverLetterDocument" },
+      "description": "Saved user cover letters owned by ownerId."
+    },
+    "/jobApplications/{jobId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Tracked job applications owned by ownerId."
+    }
+  }
+}
