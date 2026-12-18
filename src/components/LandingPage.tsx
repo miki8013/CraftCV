@@ -186,8 +186,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <p className="mt-1 text-xs text-slate-600">Unlimited templates &amp; PDF exports</p>
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">100%</div>
-            <p className="mt-1 text-xs text-slate-600">Private local browser storage</p>
+            <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">Local</div>
+            <p className="mt-1 text-xs text-slate-600">Your data is saved in your browser</p>
           </div>
         </div>
       </section>
@@ -439,7 +439,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </p>
               </div>
               <div>
-                <div className="text-xs font-medium text-rose-400">100% Private Browser Parsing</div>
+                <div className="text-xs font-medium text-rose-400">Parsing runs in your browser</div>
                 <p className="mt-1 text-xs text-white">
                   Extracts contact links, work history, and headshots locally on your device before
                   switching templates.
@@ -487,67 +487,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 6. ATTRIBUTABLE TESTIMONIALS */}
-      <section className="mx-auto max-w-[1360px] px-4 sm:px-6 py-14 sm:py-20">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 lg:text-4xl">
-              Loved by applicants who hate paywalls
-            </h2>
-            <p className="mt-2 text-base text-slate-600">
-              Real outcomes from designers, engineers, and product leaders who switched to CraftCV.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {[
-            {
-              avatar: AVATAR_DANIEL,
-              name: 'Daniel Lindholm',
-              role: 'Engineering Manager, Stockholm',
-              quote:
-                'After spending an hour in another builder only to hit a $24 export wall, I imported my text into CraftCV, picked the Minimalist layout, and downloaded a clean PDF in 10 minutes. I got 4 onsite interviews in three weeks.',
-            },
-            {
-              avatar: AVATAR_MAYA,
-              name: 'Maya Lindqvist',
-              role: 'Senior Product Designer, Berlin',
-              quote:
-                'The layout spacing and font proportions look clean right out of the box. Matching my cover letter color and typography to my Atlantic resume took one click.',
-            },
-            {
-              avatar: AVATAR_SOPHIA,
-              name: 'Sophia Castellano',
-              role: 'Director of Growth, Amsterdam',
-              quote:
-                'Keeping tailored resume versions and matching cover letters side-by-side in one browser workspace saved me during back-to-back interviews. No more hunting through folders for "CV_final_v7.pdf".',
-            },
-          ].map((item) => (
-            <figure
-              key={item.name}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-7"
-            >
-              <blockquote className="text-sm leading-relaxed text-slate-700">
-                &ldquo;{item.quote}&rdquo;
-              </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3.5 border-t border-slate-100 pt-5">
-                <img
-                  src={item.avatar}
-                  alt={item.name}
-                  referrerPolicy="no-referrer"
-                  className="h-11 w-11 rounded-full object-cover"
-                />
-                <div>
-                  <div className="text-sm font-bold text-slate-950">{item.name}</div>
-                  <div className="text-xs text-slate-500">{item.role}</div>
-                </div>
-              </figcaption>
-            </figure>
-          ))}
         </div>
       </section>
 
