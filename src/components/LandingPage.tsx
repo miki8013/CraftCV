@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { fetchPdfDownloadCount } from '../lib/downloadStats';
 import {
   ArrowRight,
   ChevronDown,
@@ -58,6 +59,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const [heroTemplateId, setHeroTemplateId] = useState<string>('atlantic');
   const [templateFilter, setTemplateFilter] = useState<'all' | TemplateCategory>('all');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [downloadCount, setDownloadCount] = useState<number | null>(null);
+  useEffect(() => {
+    let active = true;
+    void fetchPdfDownloadCount().then((n) => {
+      if (active) setDownloadCount(n);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const [miniAccent, setMiniAccent] = useState<string>('#E11D48');
 
   const sampleResume = createDefaultResume();
@@ -185,10 +196,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">$0</div>
             <p className="mt-1 text-xs text-slate-600">Unlimited templates &amp; PDF exports</p>
           </div>
-          <div>
-            <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">Local</div>
-            <p className="mt-1 text-xs text-slate-600">Your data is saved in your browser</p>
-          </div>
+          {downloadCount !== null && (
+            <div>
+              <div className="text-xl sm:text-2xl font-extrabold text-slate-950 font-mono-tabular">
+                {downloadCount.toLocaleString('en-US')}
+              </div>
+              <p className="mt-1 text-xs text-slate-600">PDFs downloaded so far</p>
+            </div>
+          )}
         </div>
       </section>
 

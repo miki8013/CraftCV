@@ -6,6 +6,7 @@ import type {
   ResumeDocument,
   ResumeSectionKey,
 } from '../types/craftcv';
+import { recordPdfDownload } from './downloadStats';
 
 type Rgb = [number, number, number];
 
@@ -70,6 +71,7 @@ function triggerPdfDownload(doc: jsPDF, filename: string): void {
   link.click();
   document.body.removeChild(link);
   window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  recordPdfDownload();
 }
 
 function getInitials(fullName: string): string {
