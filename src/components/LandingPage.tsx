@@ -10,9 +10,6 @@ import {
   Upload,
 } from 'lucide-react';
 import {
-  AVATAR_DANIEL,
-  AVATAR_MAYA,
-  AVATAR_SOPHIA,
   RESUME_TEMPLATES,
   createDefaultResume,
 } from '../data/templates';

@@ -6,9 +6,6 @@ import type {
 } from '../types/craftcv';
 
 export const HERO_WORKSPACE_IMAGE = '/src/assets/images/hero_resume_workspace_1797352480459.jpg';
-export const AVATAR_MAYA = '/src/assets/images/profile_avatar_maya_1797352479788.jpg';
-export const AVATAR_DANIEL = '/src/assets/images/profile_avatar_daniel_1797352478468.jpg';
-export const AVATAR_SOPHIA = '/src/assets/images/profile_avatar_sophia_1797352477883.jpg';
 
 export const ACCENT_SWATCHES = [
   { name: 'Flow Rose', hex: '#E11D48' },
@@ -1514,7 +1511,7 @@ export const createDefaultResume = (id = 'resume_primary', ownerId = 'guest'): R
     location: 'Berlin, Germany',
     website: 'mayalindqvist.design',
     linkedin: 'linkedin.com/in/mayalindqvist',
-    photoUrl: AVATAR_MAYA,
+    photoUrl: '',
   },
   summary:
     'Product designer with 7+ years building B2B SaaS workflows and component libraries. Led UX redesigns that raised self-serve activation by 34% across four product lines.',

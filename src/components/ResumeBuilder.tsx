@@ -20,9 +20,6 @@ import {
 } from 'lucide-react';
 import {
   ACCENT_SWATCHES,
-  AVATAR_DANIEL,
-  AVATAR_MAYA,
-  AVATAR_SOPHIA,
   RESUME_FONTS,
   RESUME_TEMPLATES,
 } from '../data/templates';
@@ -511,25 +508,6 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                   {resume.showPhoto && (
                     <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
                       <span className="text-xs font-medium text-slate-600">Portrait:</span>
-                      {[AVATAR_MAYA, AVATAR_DANIEL, AVATAR_SOPHIA].map((url, idx) => (
-                        <button
-                          key={url}
-                          type="button"
-                          onClick={() => updatePersonal('photoUrl', url)}
-                          className={`h-9 w-9 cursor-pointer overflow-hidden rounded-full border-2 ${
-                            resume.personal.photoUrl === url
-                              ? 'border-rose-600'
-                              : 'border-transparent'
-                          }`}
-                        >
-                          <img
-                            src={url}
-                            alt={`Portrait option ${idx + 1}`}
-                            referrerPolicy="no-referrer"
-                            className="h-full w-full object-cover"
-                          />
-                        </button>
-                      ))}
                       <label className="ml-auto cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
                         <span>Upload Photo</span>
                         <input
